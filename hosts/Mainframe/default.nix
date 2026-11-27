@@ -66,9 +66,7 @@
       postInstall = ''wrapProgram $out/bin/slack --add-flags "--disable-features=WaylandWpColorManagerV1"'';
     }))
 
-    lmstudio
     nodejs_latest
-    custom.strata
 
     makemkv
     custom.tsmuxer

@@ -22,6 +22,7 @@
     # System
     exfatprogs
     efibootmgr
+    e2fsprogs
     dmidecode
     pciutils
     usbutils

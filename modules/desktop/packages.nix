@@ -19,7 +19,6 @@ in
       jellyfin-desktop
       kdePackages.kdenlive
       stable.jellyfin-mpv-shim
-      pear-desktop
       obs-studio
       stable.audacity
       krita
