@@ -3,7 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.11";
 
     home-manager = {
       url = "github:nix-community/home-manager/master";
@@ -24,8 +24,8 @@
       lib = pkgs.lib // { custom = import ./lib { inherit pkgs; }; };
       paths = import ./config/paths.nix { inherit lib; };
 
-      pinnedPkgs = let pkgs = [ ]; in
-        lib.warnIf (pkgs != [ ]) "Pinned to stable: ${toString pkgs}" pkgs;
+      pinnedPkgs = let stable = with pkgs; [ discord ]; in
+        lib.warnIf (stable != [ ]) "Pinned to stable: ${toString (map (p: p.pname) stable)}" stable;
     in
     {
       # Custom Packages
@@ -46,9 +46,7 @@
 
         # Stable channel overlay
         stable = import nixpkgs-stable { inherit (final.stdenv.hostPlatform) system; config.allowUnfree = true; };
-
-        # Pin broken packages
-      } // prev.lib.genAttrs pinnedPkgs (name: final.stable.${name});
+      } // prev.lib.genAttrs (map (pkg: pkg.pname) pinnedPkgs) (name: final.stable.${name});
 
       # NixOS configurations
       nixosConfigurations = nixpkgs.lib.genAttrs

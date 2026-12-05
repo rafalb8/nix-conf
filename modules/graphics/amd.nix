@@ -16,8 +16,6 @@ in
     # Default to RADV
     environment.variables.AMD_VULKAN_ICD = "RADV";
 
-    environment.systemPackages = with pkgs; [
-      nvtopPackages.amd
-    ];
+    environment.systemPackages = with pkgs; [ nvtop ];
   };
 }
