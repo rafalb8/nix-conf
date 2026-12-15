@@ -102,6 +102,11 @@ in
             image-path = "desktop.png";
             detached = [ "ghostty" ];
           })
+          (default // {
+            name = "Heroic";
+            image-path = "${pkgs.heroic-unwrapped}/share/icons/hicolor/128x128/apps/com.heroicgameslauncher.hgl.png";
+            detached = [ "heroic --console" ];
+          })
         ];
     };
 

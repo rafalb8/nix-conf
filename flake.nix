@@ -24,7 +24,7 @@
       lib = pkgs.lib // { custom = import ./lib { inherit pkgs; }; };
       paths = import ./config/paths.nix { inherit lib; };
 
-      pinnedPkgs = let stable = with pkgs; [ discord ]; in
+      pinnedPkgs = let stable = [ ]; in
         lib.warnIf (stable != [ ]) "Pinned to stable: ${toString (map (p: p.pname) stable)}" stable;
     in
     {
