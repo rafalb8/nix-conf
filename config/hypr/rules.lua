@@ -70,27 +70,6 @@ hl.window_rule({
     center = true,
 })
 
--- Special
-hl.window_rule({
-    name = "float-magic",
-    match = {
-        workspace = "special:magic",
-    },
-    float = true,
-    size = "monitor_w/3 monitor_h/2",
-})
-
-hl.window_rule({
-    name = "discord-magic",
-    match = {
-        class = "^(discord)$",
-    },
-    workspace = "special:magic silent",
-    float = true,
-    size = "monitor_w*45/100 monitor_h-32",
-    move = "monitor_w*55/100 32",
-})
-
 -- Media
 hl.window_rule({
     name = "jellyfin",
@@ -151,3 +130,61 @@ hl.window_rule({
     float = true,
     center = true,
 })
+
+-- Special workspace: adaptive floating/tiling
+hl.window_rule({
+    name = "discord-magic",
+    match = {
+        class = "^(discord)$",
+    },
+    workspace = "special:magic silent",
+})
+
+local function update_magic_layout(force)
+    local windows = hl.get_workspace_windows("special:magic")
+    local should_float = #windows == 1
+
+    for _, win in ipairs(windows) do
+        if force or win.floating ~= should_float then
+            hl.dispatch(hl.dsp.window.float({
+                window = win,
+                action = should_float and "set" or "unset",
+            }))
+
+            if should_float then
+                local monitor = win.monitor
+
+                if monitor then
+                    hl.dispatch(hl.dsp.window.resize({
+                        window = win,
+                        x = math.floor(monitor.width / 4 * 3),
+                        y = math.floor(monitor.height / 4 * 3),
+                        relative = false,
+                    }))
+
+                    hl.dispatch(hl.dsp.window.center({
+                        window = win,
+                    }))
+                end
+            end
+        end
+    end
+end
+
+-- Re-evaluate whenever workspace contents change.
+for _, event in ipairs({
+    "window.open",
+    "window.destroy",
+    "window.move_to_workspace",
+}) do
+    hl.on(event, function()
+        update_magic_layout(false)
+    end)
+end
+
+-- Also handle existing windows on reload/startup.
+hl.on("config.reloaded", function()
+    update_magic_layout(true)
+end)
+
+update_magic_layout(true)
