@@ -58,6 +58,7 @@
     lazygit
     man-pages
     clang-tools
+    nodejs_latest
     pi-coding-agent
 
     # Golang

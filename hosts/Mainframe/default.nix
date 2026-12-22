@@ -66,8 +66,6 @@
       postInstall = ''wrapProgram $out/bin/slack --add-flags "--disable-features=WaylandWpColorManagerV1"'';
     }))
 
-    nodejs_latest
-
     makemkv
     custom.tsmuxer
     custom.audio-offset-finder
